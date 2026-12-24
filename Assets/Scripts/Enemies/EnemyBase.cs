@@ -12,8 +12,10 @@ namespace Enemy
         public ParticleSystem enemyParticle;
         public float startLife = 10f;
         public float timeToDestroy = 2f;
+        public float knockback = 0.3f;
+        public bool lookAtPlayer = false;
 
-        [SerializeField] private float _currentLife;
+        [SerializeField] protected float _currentLife;
 
         [Header("Animation")]
         [SerializeField] private AnimationBase _animationBase;
@@ -23,9 +25,24 @@ namespace Enemy
         public Ease startAnimationEase = Ease.OutBack;
         public bool startWithBornAnimation = true;
 
+        private Player _player;
+
         private void Awake()
         {
             Init();
+        }
+
+        private void Start()
+        {
+            _player = FindAnyObjectByType<Player>();
+        }
+
+        // Virtual porque o inimigo que anda tambem usa o Update
+        public virtual void Update()
+        {
+            if (_currentLife <= 0) return;
+
+            if (lookAtPlayer) transform.LookAt(_player.transform.position);
         }
 
         protected virtual void Init()
@@ -43,6 +60,13 @@ namespace Enemy
         public void Damage(float damage)
         {
             OnDamage(damage);
+        }
+
+        // Igual ao de cima, mas empurra o inimigo na direcao do tiro
+        public void Damage(float damage, Vector3 dir)
+        {
+            OnDamage(damage);
+            transform.DOMove(transform.position + dir * knockback, 0.1f);
         }
 
         public void OnDamage(float damage)
@@ -65,6 +89,13 @@ namespace Enemy
             if (enemyCollider != null) enemyCollider.enabled = false;
             PlayAnimationByTrigger(AnimationType.DEATH);
             Destroy(gameObject, timeToDestroy);
+        }
+
+        // Encostou no jogador: da dano nele
+        private void OnCollisionEnter(Collision collision)
+        {
+            Player p = collision.transform.GetComponent<Player>();
+            if (p != null) p.Damage(1);
         }
 
         #region ANIMATION

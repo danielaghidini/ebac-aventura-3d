@@ -45,9 +45,10 @@ GameObject:
   - component: {fileID: 5827017752726779700}
   - component: {fileID: 655597729769583700}
   - component: {fileID: 6582427359005832070}
+  - component: {fileID: 8504729475766099204}
   m_Layer: 0
   m_Name: PFB_Enemy01
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,6 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashColor
   meshRenderer: {fileID: 1440500077155985783}
+  skinnedMeshRenderer: {fileID: 0}
   color: {r: 1, g: 0, b: 0, a: 1}
   duration: 0.1
 --- !u!114 &655597729769583700
@@ -144,11 +146,40 @@ MonoBehaviour:
   enemyParticle: {fileID: 6927726321777850602}
   startLife: 5
   timeToDestroy: 2
+  knockback: 0.3
+  lookAtPlayer: 0
   _currentLife: 0
   _animationBase: {fileID: 655597729769583700}
   startAnimationDuration: 0.2
   startAnimationEase: 27
   startWithBornAnimation: 1
+--- !u!54 &8504729475766099204
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4710405605072165085}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1 &5564936113913904633
 GameObject:
   m_ObjectHideFlags: 0

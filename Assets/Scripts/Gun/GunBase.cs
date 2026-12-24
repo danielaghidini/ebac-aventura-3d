@@ -20,7 +20,7 @@ public class GunBase : MonoBehaviour
         }
     }
 
-    protected virtual void Shoot()
+    public virtual void Shoot()
     {
         var projectile = Instantiate(prefabProjectile);
         projectile.transform.position = positionToShoot.position;

@@ -45,9 +45,10 @@ GameObject:
   - component: {fileID: 7563785592713126970}
   - component: {fileID: 2749057653355304112}
   - component: {fileID: 601258190977908710}
+  - component: {fileID: 4585930836725495551}
   m_Layer: 0
   m_Name: PFB_Enemy02
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,6 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashColor
   meshRenderer: {fileID: 1363792836460849793}
+  skinnedMeshRenderer: {fileID: 0}
   color: {r: 1, g: 0, b: 0, a: 1}
   duration: 0.1
 --- !u!114 &2749057653355304112
@@ -136,7 +138,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5316452024449422152}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 471d032bf59ebb34dbbb456eaf83bcfc, type: 3}
+  m_Script: {fileID: 11500000, guid: d3eade86a5281e84e8e46efd69fa8ea2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyBase
   enemyCollider: {fileID: 6552686749875402087}
@@ -144,11 +146,43 @@ MonoBehaviour:
   enemyParticle: {fileID: 4631842853086623179}
   startLife: 15
   timeToDestroy: 2
+  knockback: 0.3
+  lookAtPlayer: 0
   _currentLife: 0
   _animationBase: {fileID: 2749057653355304112}
   startAnimationDuration: 0.2
   startAnimationEase: 27
   startWithBornAnimation: 1
+  waypoints: []
+  minDistance: 1
+  speed: 4
+--- !u!54 &4585930836725495551
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5316452024449422152}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1 &8711289029487261660
 GameObject:
   m_ObjectHideFlags: 0

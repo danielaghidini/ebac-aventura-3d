@@ -50,6 +50,8 @@ MonoBehaviour:
   timeToDestroy: 2
   speed: 50
   damageAmount: 3
+  tagsToHit:
+  - Enemy
 --- !u!54 &6706133054323323358
 Rigidbody:
   m_ObjectHideFlags: 0

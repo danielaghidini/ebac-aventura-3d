@@ -1,7 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Ebac.StateMachine;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamageable
 {
     public enum PlayerStates
     {
@@ -25,6 +26,9 @@ public class Player : MonoBehaviour
     [Header("Run Setup")]
     public KeyCode keyRun = KeyCode.LeftShift;
     public float speedRun = 1.5f;
+
+    [Header("Flash")]
+    public List<FlashColor> flashColors;
 
     private float _vSpeed = 0f;
     private float _inputAxisVertical;
@@ -100,4 +104,17 @@ public class Player : MonoBehaviour
     {
         animator.SetBool("Run", run);
     }
+
+    #region LIFE
+    // Por enquanto o jogador so pisca, ainda nao perde vida
+    public void Damage(float damage)
+    {
+        flashColors.ForEach(i => i.Flash());
+    }
+
+    public void Damage(float damage, Vector3 dir)
+    {
+        Damage(damage);
+    }
+    #endregion
 }
