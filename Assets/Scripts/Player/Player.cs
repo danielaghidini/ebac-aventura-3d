@@ -127,10 +127,12 @@ public class Player : MonoBehaviour
     }
 
     #region LIFE
-    // Levou dano: pisca
+    // Levou dano: pisca, a borda da tela fica vermelha e a camera treme
     private void Damage(HealthBase h)
     {
         flashColors.ForEach(i => i.Flash());
+        EffectsManager.Instance.ChangeVignette();
+        ShakeCamera.Instance.Shake();
     }
 
     // Morreu: toca a animacao, desliga os colliders e renasce depois de um tempo
