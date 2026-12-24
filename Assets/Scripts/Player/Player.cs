@@ -58,7 +58,8 @@ public class Player : MonoBehaviour
             animator.speed = 1;
         }
 
-        if (IsGrounded()) _vSpeed = 0;
+        // No chao, empurra um pouco para baixo para nao desgrudar nas descidas
+        if (IsGrounded()) _vSpeed = -5f;
 
         _stateMachine.Update();
 
