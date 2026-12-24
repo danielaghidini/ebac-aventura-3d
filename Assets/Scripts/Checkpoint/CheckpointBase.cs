@@ -12,6 +12,13 @@ public class CheckpointBase : MonoBehaviour
     private void Start()
     {
         TurnItOff();
+
+        // Jogo carregado: os checkpoints que ja passaram comecam acesos
+        if (key <= SaveManager.Instance.Setup.lastCheckpoint)
+        {
+            TurnItOn();
+            _checkpointActivated = true;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -39,7 +46,8 @@ public class CheckpointBase : MonoBehaviour
     private void SaveCheckpoint()
     {
         CheckpointManager.Instance.SaveCheckpoint(key);
-        UIMessage.Instance.Show("Checkpoint ativo");
+        SaveManager.Instance.Save();
+        UIMessage.Instance.Show("Checkpoint salvo");
         _checkpointActivated = true;
     }
 }

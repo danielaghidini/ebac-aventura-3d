@@ -40,6 +40,7 @@ public class Player : Singleton<Player>
 
     [Header("Cloth")]
     [SerializeField] private ClothChanger _clothChanger;
+    public ClothType currentCloth = ClothType.NONE;
 
     private float _defaultSpeed;
     private Coroutine _speedCoroutine;
@@ -72,12 +73,28 @@ public class Player : Singleton<Player>
         _stateMachine.RegisterStates(PlayerStates.JUMP, new PlayerStateJump());
 
         SwitchState(PlayerStates.IDLE);
+        LoadFromSave();
+    }
+
+    // Coloca o jogador como ele estava no jogo salvo
+    private void LoadFromSave()
+    {
+        var setup = SaveManager.Instance.Setup;
+
+        healthBase.SetLife(setup.life);
+        ClothManager.Instance.LoadCloth(setup.cloth);
+        CheckpointManager.Instance.lastCheckpointKey = setup.lastCheckpoint;
+
+        // Com o Character Controller ligado nao da para mudar a posicao
+        characterController.enabled = false;
+        Respawn();
+        characterController.enabled = true;
     }
 
     private void Update()
     {
-        // Morto nao anda
-        if (!_alive) return;
+        // Morto ou com o menu aberto nao anda
+        if (!_alive || Time.timeScale == 0) return;
 
         // A e D viram o personagem, W e S andam para frente e para tras
         transform.Rotate(0, Input.GetAxis("Horizontal") * turnSpeed * Time.deltaTime, 0);
@@ -162,9 +179,11 @@ public class Player : Singleton<Player>
 
     private IEnumerator ChangeTextureCoroutine(ClothSetup setup, float duration)
     {
+        currentCloth = setup.clothType;
         _clothChanger.ChangeTexture(setup);
         yield return new WaitForSeconds(duration);
         _clothChanger.ResetTexture();
+        currentCloth = ClothType.NONE;
     }
     #endregion
 

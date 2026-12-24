@@ -19,6 +19,7 @@ namespace Items
         private void Start()
         {
             ResetItems();
+            LoadItemsFromSave();
         }
 
         // Todo item comeca o jogo com zero
@@ -28,6 +29,12 @@ namespace Items
             {
                 i.soInt.value = 0;
             }
+        }
+
+        private void LoadItemsFromSave()
+        {
+            AddByType(ItemType.COIN, SaveManager.Instance.Setup.coins);
+            AddByType(ItemType.LIFE_PACK, SaveManager.Instance.Setup.lifePacks);
         }
 
         public ItemSetup GetItemByType(ItemType itemType)

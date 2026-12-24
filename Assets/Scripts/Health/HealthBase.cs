@@ -18,6 +18,11 @@ public class HealthBase : MonoBehaviour, IDamageable
 
     [SerializeField] private float _currentLife;
 
+    public float CurrentLife
+    {
+        get { return _currentLife; }
+    }
+
     // Avisam quem estiver usando a vida
     public Action<HealthBase> OnDamage;
     public Action<HealthBase> OnKill;
@@ -35,6 +40,13 @@ public class HealthBase : MonoBehaviour, IDamageable
     public void ResetLife()
     {
         _currentLife = startLife;
+        UpdateUI();
+    }
+
+    // Usado para carregar a vida que estava salva
+    public void SetLife(float life)
+    {
+        _currentLife = life;
         UpdateUI();
     }
 
