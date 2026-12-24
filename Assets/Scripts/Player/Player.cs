@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Ebac.StateMachine;
+using Ebac.Core.Singleton;
 
-public class Player : MonoBehaviour
+public class Player : Singleton<Player>
 {
     public enum PlayerStates
     {
@@ -44,8 +45,9 @@ public class Player : MonoBehaviour
         if (healthBase == null) healthBase = GetComponent<HealthBase>();
     }
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         OnValidate();
         healthBase.OnDamage += Damage;
         healthBase.OnKill += OnKill;
