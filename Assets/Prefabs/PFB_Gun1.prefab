@@ -261,4 +261,4 @@ MonoBehaviour:
   prefabProjectile: {fileID: 3241970577649437205, guid: 087ebbedff35ee242a84a066fceb4887, type: 3}
   positionToShoot: {fileID: 3755209537201327618}
   timeBetweenShoot: 0.2
-  speed: 50
+  speed: 30

@@ -168,10 +168,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7da9c120d3961d409fc1c73257f7e4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunShootLimit
-  prefabProjectile: {fileID: 3241970577649437205, guid: 087ebbedff35ee242a84a066fceb4887, type: 3}
+  prefabProjectile: {fileID: 5637694881910831526, guid: 1124d6335284b7e46a1a9002895de115, type: 3}
   positionToShoot: {fileID: 843567040255062442}
   timeBetweenShoot: 0.5
-  speed: 50
+  speed: 30
   maxShoot: 5
   timeToRecharge: 1
 --- !u!1 &8599919474967922768
