@@ -147,6 +147,7 @@ public class Player : Singleton<Player>
     public void Jump()
     {
         _vSpeed = jumpSpeed;
+        SFXPool.Instance.Play(SFXType.JUMP);
     }
 
     // Liga ou desliga a animacao de correr
@@ -192,6 +193,7 @@ public class Player : Singleton<Player>
     private void Damage(HealthBase h)
     {
         flashColors.ForEach(i => i.Flash());
+        SFXPool.Instance.Play(SFXType.DAMAGE);
         EffectsManager.Instance.ChangeVignette();
         ShakeCamera.Instance.Shake();
     }

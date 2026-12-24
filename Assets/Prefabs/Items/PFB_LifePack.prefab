@@ -71,6 +71,7 @@ MonoBehaviour:
   compareTag: Player
   graphicItem: {fileID: 952137170898230978}
   itemCollider: {fileID: 6646718972621846676}
+  sfxType: 2
 --- !u!1001 &141795664091194259
 PrefabInstance:
   m_ObjectHideFlags: 0

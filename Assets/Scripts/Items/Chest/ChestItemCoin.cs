@@ -36,6 +36,8 @@ namespace Items
         // As moedas sobem, somem e entram no inventario
         public override void Collect()
         {
+            SFXPool.Instance.Play(SFXType.COIN);
+
             foreach (var i in _items)
             {
                 i.transform.DOMoveY(2f, tweenEndTime).SetRelative();

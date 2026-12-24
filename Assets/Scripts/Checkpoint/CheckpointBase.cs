@@ -47,6 +47,7 @@ public class CheckpointBase : MonoBehaviour
     {
         CheckpointManager.Instance.SaveCheckpoint(key);
         SaveManager.Instance.Save();
+        SFXPool.Instance.Play(SFXType.CHECKPOINT);
         UIMessage.Instance.Show("Checkpoint salvo");
         _checkpointActivated = true;
     }

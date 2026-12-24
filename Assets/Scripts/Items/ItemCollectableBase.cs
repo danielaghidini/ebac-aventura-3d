@@ -9,6 +9,7 @@ namespace Items
         public string compareTag = "Player";
         public GameObject graphicItem;
         public Collider itemCollider;
+        public SFXType sfxType;
 
         private void OnTriggerEnter(Collider other)
         {
@@ -25,6 +26,7 @@ namespace Items
             if (graphicItem != null) graphicItem.SetActive(false);
 
             OnCollect();
+            SFXPool.Instance.Play(sfxType);
 
             // Tira o objeto da cena, senao a moeda com fisica atrapalha o caminho
             Destroy(gameObject);

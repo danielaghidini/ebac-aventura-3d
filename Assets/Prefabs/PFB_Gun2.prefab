@@ -172,6 +172,7 @@ MonoBehaviour:
   positionToShoot: {fileID: 843567040255062442}
   timeBetweenShoot: 0.5
   speed: 30
+  sfxType: 3
   maxShoot: 5
   timeToRecharge: 1
 --- !u!1 &8599919474967922768

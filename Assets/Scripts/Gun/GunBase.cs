@@ -8,6 +8,7 @@ public class GunBase : MonoBehaviour
     public Transform positionToShoot;
     public float timeBetweenShoot = 0.2f;
     public float speed = 50f;
+    public SFXType sfxType;
 
     private Coroutine _currentCoroutine;
 
@@ -26,6 +27,8 @@ public class GunBase : MonoBehaviour
         projectile.transform.position = positionToShoot.position;
         projectile.transform.rotation = positionToShoot.rotation;
         projectile.speed = speed;
+
+        SFXPool.Instance.Play(sfxType);
     }
 
     public void StartShoot()

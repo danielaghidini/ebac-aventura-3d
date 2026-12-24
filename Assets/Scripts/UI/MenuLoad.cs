@@ -25,4 +25,10 @@ public class MenuLoad : MonoBehaviour
         SaveManager.Instance.Load();
         SceneManager.LoadScene(gameScene);
     }
+
+    // So funciona no jogo exportado, no editor nao fecha
+    public void Quit()
+    {
+        Application.Quit();
+    }
 }
