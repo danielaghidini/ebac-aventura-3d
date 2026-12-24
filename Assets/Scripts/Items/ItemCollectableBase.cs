@@ -25,6 +25,9 @@ namespace Items
             if (graphicItem != null) graphicItem.SetActive(false);
 
             OnCollect();
+
+            // Tira o objeto da cena, senao a moeda com fisica atrapalha o caminho
+            Destroy(gameObject);
         }
 
         // Coloca o item no inventario
