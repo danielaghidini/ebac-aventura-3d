@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 3711256283854127771}
   - component: {fileID: 2392692835595565486}
   - component: {fileID: 4300551168750203428}
+  - component: {fileID: 4301922920700510247}
   m_Layer: 0
   m_Name: PFB_Player
   m_TagString: Untagged
@@ -88,6 +89,11 @@ MonoBehaviour:
   jumpKey: 32
   keyRun: 304
   speedRun: 1.5
+  flashColors: []
+  healthBase: {fileID: 4301922920700510247}
+  colliders:
+  - {fileID: 2392692835595565486}
+  timeToRevive: 3
 --- !u!143 &2392692835595565486
 CharacterController:
   m_ObjectHideFlags: 0
@@ -128,6 +134,23 @@ MonoBehaviour:
   gun1: {fileID: 3829802599281109386, guid: 50e31d8169158ed43bef104b3dc1a227, type: 3}
   gun2: {fileID: 7195707576737854860, guid: 00d6d48a769be80479b87b106ddc25d4, type: 3}
   gunPosition: {fileID: 5475083954199679632}
+--- !u!114 &4301922920700510247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2390279154469898026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb6552a8f5fb6646bc9684e1100dd06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBase
+  startLife: 10
+  destroyOnKill: 0
+  timeToDestroy: 2
+  uiFillUpdaters: []
+  _currentLife: 0
 --- !u!1001 &6391022908626971674
 PrefabInstance:
   m_ObjectHideFlags: 0

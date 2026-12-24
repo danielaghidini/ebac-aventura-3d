@@ -95,7 +95,7 @@ namespace Enemy
         private void OnCollisionEnter(Collision collision)
         {
             Player p = collision.transform.GetComponent<Player>();
-            if (p != null) p.Damage(1);
+            if (p != null) p.healthBase.Damage(1);
         }
 
         #region ANIMATION

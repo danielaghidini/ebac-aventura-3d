@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Ebac.StateMachine;
 
-public class Player : MonoBehaviour, IDamageable
+public class Player : MonoBehaviour
 {
     public enum PlayerStates
     {
@@ -30,8 +30,26 @@ public class Player : MonoBehaviour, IDamageable
     [Header("Flash")]
     public List<FlashColor> flashColors;
 
+    [Header("Life")]
+    public HealthBase healthBase;
+    public List<Collider> colliders;
+    public float timeToRevive = 3f;
+
     private float _vSpeed = 0f;
     private float _inputAxisVertical;
+    private bool _alive = true;
+
+    private void OnValidate()
+    {
+        if (healthBase == null) healthBase = GetComponent<HealthBase>();
+    }
+
+    private void Awake()
+    {
+        OnValidate();
+        healthBase.OnDamage += Damage;
+        healthBase.OnKill += OnKill;
+    }
 
     private void Start()
     {
@@ -46,6 +64,9 @@ public class Player : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        // Morto nao anda
+        if (!_alive) return;
+
         // A e D viram o personagem, W e S andam para frente e para tras
         transform.Rotate(0, Input.GetAxis("Horizontal") * turnSpeed * Time.deltaTime, 0);
         _inputAxisVertical = Input.GetAxis("Vertical");
@@ -106,15 +127,47 @@ public class Player : MonoBehaviour, IDamageable
     }
 
     #region LIFE
-    // Por enquanto o jogador so pisca, ainda nao perde vida
-    public void Damage(float damage)
+    // Levou dano: pisca
+    private void Damage(HealthBase h)
     {
         flashColors.ForEach(i => i.Flash());
     }
 
-    public void Damage(float damage, Vector3 dir)
+    // Morreu: toca a animacao, desliga os colliders e renasce depois de um tempo
+    private void OnKill(HealthBase h)
     {
-        Damage(damage);
+        if (!_alive) return;
+
+        _alive = false;
+        animator.speed = 1;
+        animator.SetTrigger("Dead");
+        colliders.ForEach(i => i.enabled = false);
+        UIMessage.Instance.Show("Você morreu");
+
+        Invoke(nameof(Revive), timeToRevive);
+    }
+
+    private void Revive()
+    {
+        healthBase.ResetLife();
+        animator.SetTrigger("Revive");
+        Respawn();
+
+        // Espera um pouco, senao o Character Controller nao deixa mudar a posicao
+        Invoke(nameof(TurnOnColliders), 0.1f);
+    }
+
+    private void TurnOnColliders()
+    {
+        colliders.ForEach(i => i.enabled = true);
+        _alive = true;
+    }
+
+    // Volta para o ultimo checkpoint, se tiver algum
+    public void Respawn()
+    {
+        if (CheckpointManager.Instance.HasCheckpoint())
+            transform.position = CheckpointManager.Instance.GetPositionFromLastCheckpoint();
     }
     #endregion
 }

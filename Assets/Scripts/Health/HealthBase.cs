@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Parte de vida separada, para usar em qualquer objeto
@@ -7,6 +8,9 @@ public class HealthBase : MonoBehaviour, IDamageable
     public float startLife = 10f;
     public bool destroyOnKill = false;
     public float timeToDestroy = 2f;
+
+    // Mostradores da vida na tela: pode ter 1, 2, 3 ou mais
+    public List<UIFillUpdater> uiFillUpdaters;
 
     [SerializeField] private float _currentLife;
 
@@ -27,6 +31,7 @@ public class HealthBase : MonoBehaviour, IDamageable
     public void ResetLife()
     {
         _currentLife = startLife;
+        UpdateUI();
     }
 
     public void Damage(float damage)
@@ -35,6 +40,7 @@ public class HealthBase : MonoBehaviour, IDamageable
         if (_currentLife <= 0) return;
 
         _currentLife -= damage;
+        UpdateUI();
         OnDamage?.Invoke(this);
 
         if (_currentLife <= 0) Kill();
@@ -43,6 +49,11 @@ public class HealthBase : MonoBehaviour, IDamageable
     public void Damage(float damage, Vector3 dir)
     {
         Damage(damage);
+    }
+
+    private void UpdateUI()
+    {
+        uiFillUpdaters.ForEach(i => i.UpdateValue(startLife, _currentLife));
     }
 
     private void Kill()
