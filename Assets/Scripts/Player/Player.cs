@@ -12,17 +12,22 @@ public class Player : MonoBehaviour
 
     private StateMachine<PlayerStates> _stateMachine;
 
-    public Rigidbody myRigidbody;
-    public Collider playerCollider;
+    public CharacterController characterController;
+    public Animator animator;
 
     [Header("Setup")]
     public float speed = 5f;
-    public float forceJump = 7f;
-    public float spaceToGround = 0.1f;
-
-    [Header("Keys")]
-    public KeyCode forwardKey = KeyCode.W;
+    public float turnSpeed = 200f;
+    public float gravity = 9.8f;
+    public float jumpSpeed = 6f;
     public KeyCode jumpKey = KeyCode.Space;
+
+    [Header("Run Setup")]
+    public KeyCode keyRun = KeyCode.LeftShift;
+    public float speedRun = 1.5f;
+
+    private float _vSpeed = 0f;
+    private float _inputAxisVertical;
 
     private void Start()
     {
@@ -37,7 +42,30 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        // A e D viram o personagem, W e S andam para frente e para tras
+        transform.Rotate(0, Input.GetAxis("Horizontal") * turnSpeed * Time.deltaTime, 0);
+        _inputAxisVertical = Input.GetAxis("Vertical");
+        var speedVector = transform.forward * _inputAxisVertical * speed;
+
+        // Correr: anda mais rapido e acelera a animacao junto
+        if (IsWalking() && Input.GetKey(keyRun))
+        {
+            speedVector *= speedRun;
+            animator.speed = speedRun;
+        }
+        else
+        {
+            animator.speed = 1;
+        }
+
+        if (IsGrounded()) _vSpeed = 0;
+
         _stateMachine.Update();
+
+        // A gravidade puxa para baixo o tempo todo
+        _vSpeed -= gravity * Time.deltaTime;
+        speedVector.y = _vSpeed;
+        characterController.Move(speedVector * Time.deltaTime);
     }
 
     // Troca de estado e manda o proprio player para o estado novo
@@ -46,9 +74,14 @@ public class Player : MonoBehaviour
         _stateMachine.SwitchState(state, this);
     }
 
-    public bool IsForwardPressed()
+    public bool IsWalking()
     {
-        return Input.GetKey(forwardKey);
+        return _inputAxisVertical != 0;
+    }
+
+    public bool IsGrounded()
+    {
+        return characterController.isGrounded;
     }
 
     public bool IsJumpPressed()
@@ -56,31 +89,14 @@ public class Player : MonoBehaviour
         return Input.GetKeyDown(jumpKey) && IsGrounded();
     }
 
-    public void Walk()
-    {
-        myRigidbody.linearVelocity = new Vector3(0, myRigidbody.linearVelocity.y, speed);
-    }
-
-    public void Stop()
-    {
-        myRigidbody.linearVelocity = new Vector3(0, myRigidbody.linearVelocity.y, 0);
-    }
-
     public void Jump()
     {
-        myRigidbody.linearVelocity = new Vector3(0, forceJump, myRigidbody.linearVelocity.z);
+        _vSpeed = jumpSpeed;
     }
 
-    // Dispara um raio para baixo: se bater em algo, o personagem esta no chao
-    public bool IsGrounded()
+    // Liga ou desliga a animacao de correr
+    public void SetRunAnimation(bool run)
     {
-        float distToGround = playerCollider.bounds.extents.y;
-        return Physics.Raycast(playerCollider.bounds.center, Vector3.down, distToGround + spaceToGround);
-    }
-
-    // Terminou de subir e encostou no chao
-    public bool HasLanded()
-    {
-        return myRigidbody.linearVelocity.y <= 0.01f && IsGrounded();
+        animator.SetBool("Run", run);
     }
 }

@@ -14,9 +14,9 @@ public class PlayerStateJump : StateBase
 
     public override void OnStateStay()
     {
-        if (!_player.HasLanded()) return;
+        if (!_player.IsGrounded()) return;
 
-        if (_player.IsForwardPressed())
+        if (_player.IsWalking())
             _player.SwitchState(Player.PlayerStates.WALK);
         else
             _player.SwitchState(Player.PlayerStates.IDLE);

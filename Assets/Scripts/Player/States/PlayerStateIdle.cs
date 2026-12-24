@@ -1,6 +1,6 @@
 using Ebac.StateMachine;
 
-// Parado: espera o jogador andar ou pular
+// Parado: toca a animacao Idle e espera o jogador andar ou pular
 public class PlayerStateIdle : StateBase
 {
     private Player _player;
@@ -9,14 +9,14 @@ public class PlayerStateIdle : StateBase
     {
         base.OnStateEnter(o);
         _player = (Player)o;
-        _player.Stop();
+        _player.SetRunAnimation(false);
     }
 
     public override void OnStateStay()
     {
         if (_player.IsJumpPressed())
             _player.SwitchState(Player.PlayerStates.JUMP);
-        else if (_player.IsForwardPressed())
+        else if (_player.IsWalking())
             _player.SwitchState(Player.PlayerStates.WALK);
     }
 }
