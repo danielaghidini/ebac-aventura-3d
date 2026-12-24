@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 2392692835595565486}
   - component: {fileID: 4300551168750203428}
   - component: {fileID: 4301922920700510247}
+  - component: {fileID: 4846867054376313355}
   m_Layer: 0
   m_Name: PFB_Player
   m_TagString: Untagged
@@ -94,6 +95,7 @@ MonoBehaviour:
   colliders:
   - {fileID: 2392692835595565486}
   timeToRevive: 3
+  _clothChanger: {fileID: 4846867054376313355}
 --- !u!143 &2392692835595565486
 CharacterController:
   m_ObjectHideFlags: 0
@@ -149,8 +151,30 @@ MonoBehaviour:
   startLife: 10
   destroyOnKill: 0
   timeToDestroy: 2
+  damageMultiply: 1
   uiFillUpdaters: []
   _currentLife: 0
+--- !u!114 &4846867054376313355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2390279154469898026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99f0ec4cef5f5c4cbbb71c7f8663755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cloth.ClothChanger
+  meshes:
+  - {fileID: 3351960557094828870}
+  - {fileID: 7719872219570048909}
+  - {fileID: 5515767976378907452}
+  - {fileID: 5749327213513070456}
+  - {fileID: 4930081626404563043}
+  - {fileID: 7194942436827006811}
+  - {fileID: 2197100127280899707}
+  shaderIdName: _BaseMap
 --- !u!1001 &6391022908626971674
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -208,13 +232,48 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89e20167823a30d459856414377997d1, type: 3}
+--- !u!137 &2197100127280899707 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5101685117535062625, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2251581327392349055 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5156129202013452133, guid: 89e20167823a30d459856414377997d1, type: 3}
   m_PrefabInstance: {fileID: 6391022908626971674}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &3351960557094828870 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8517986018976716636, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &4279810930495933047 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7193805671317595757, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4930081626404563043 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2079064781320225913, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &5515767976378907452 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1457627758691751718, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &5749327213513070456 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1691330199028169570, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &7194942436827006811 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4280930380576271169, guid: 89e20167823a30d459856414377997d1, type: 3}
+  m_PrefabInstance: {fileID: 6391022908626971674}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &7719872219570048909 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3716322469661451159, guid: 89e20167823a30d459856414377997d1, type: 3}
   m_PrefabInstance: {fileID: 6391022908626971674}
   m_PrefabAsset: {fileID: 0}

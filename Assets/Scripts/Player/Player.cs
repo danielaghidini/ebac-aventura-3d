@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Ebac.StateMachine;
 using Ebac.Core.Singleton;
+using Cloth;
 
 public class Player : Singleton<Player>
 {
@@ -36,6 +38,13 @@ public class Player : Singleton<Player>
     public List<Collider> colliders;
     public float timeToRevive = 3f;
 
+    [Header("Cloth")]
+    [SerializeField] private ClothChanger _clothChanger;
+
+    private float _defaultSpeed;
+    private Coroutine _speedCoroutine;
+    private Coroutine _textureCoroutine;
+
     private float _vSpeed = 0f;
     private float _inputAxisVertical;
     private bool _alive = true;
@@ -51,6 +60,7 @@ public class Player : Singleton<Player>
         OnValidate();
         healthBase.OnDamage += Damage;
         healthBase.OnKill += OnKill;
+        _defaultSpeed = speed;
     }
 
     private void Start()
@@ -127,6 +137,36 @@ public class Player : Singleton<Player>
     {
         animator.SetBool("Run", run);
     }
+
+    #region CLOTH
+    // Muda a velocidade por um tempo e depois volta ao normal
+    public void ChangeSpeed(float localSpeed, float duration)
+    {
+        if (_speedCoroutine != null) StopCoroutine(_speedCoroutine);
+        _speedCoroutine = StartCoroutine(ChangeSpeedCoroutine(localSpeed, duration));
+    }
+
+    private IEnumerator ChangeSpeedCoroutine(float localSpeed, float duration)
+    {
+        speed = localSpeed;
+        yield return new WaitForSeconds(duration);
+        speed = _defaultSpeed;
+    }
+
+    // Muda a roupa por um tempo e depois volta para a roupa normal
+    public void ChangeTexture(ClothSetup setup, float duration)
+    {
+        if (_textureCoroutine != null) StopCoroutine(_textureCoroutine);
+        _textureCoroutine = StartCoroutine(ChangeTextureCoroutine(setup, duration));
+    }
+
+    private IEnumerator ChangeTextureCoroutine(ClothSetup setup, float duration)
+    {
+        _clothChanger.ChangeTexture(setup);
+        yield return new WaitForSeconds(duration);
+        _clothChanger.ResetTexture();
+    }
+    #endregion
 
     #region LIFE
     // Levou dano: pisca, a borda da tela fica vermelha e a camera treme
