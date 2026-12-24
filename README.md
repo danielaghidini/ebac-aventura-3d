@@ -2,4 +2,4 @@
 
 Jogo 3D feito na Unity para o curso da EBAC.
 
-WASD anda, Shift corre e Espaço pula.
+WASD anda, Shift corre e Espaço pula. X atira e as teclas 1 e 2 trocam de arma.

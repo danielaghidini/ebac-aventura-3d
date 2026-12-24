@@ -1,0 +1,20 @@
+{
+    "name": "Inputs",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3001",
+            "actions": [
+                { "name": "Shoot", "type": "Button", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3002", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Gun1", "type": "Button", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3003", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Gun2", "type": "Button", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3004", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3005", "path": "<Keyboard>/x", "interactions": "Press", "processors": "", "groups": "", "action": "Shoot", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3006", "path": "<Keyboard>/1", "interactions": "Press", "processors": "", "groups": "", "action": "Gun1", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0f6c1e-6d0a-4c55-9d5e-1f3a7f2b3007", "path": "<Keyboard>/2", "interactions": "Press", "processors": "", "groups": "", "action": "Gun2", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
